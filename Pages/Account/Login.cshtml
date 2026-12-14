@@ -1,0 +1,31 @@
+@page
+@model aspnetWebApp.Pages.Account.LoginModel
+
+<div class="auth-container">
+    <div class="auth-header">
+        <h1>Вход в аккаунт</h1>
+        <p>Войдите, чтобы продолжить работу</p>
+    </div>
+
+    <form method="post" class="auth-form">
+        <div class="auth-field">
+            <label asp-for="Input.Email">Email</label>
+            <input asp-for="Input.Email" type="email" placeholder="you@example.com" autocomplete="email">
+            <span asp-validation-for="Input.Email"></span>
+        </div>
+
+        <div class="auth-field">
+            <label asp-for="Input.Password">Пароль</label>
+            <input asp-for="Input.Password" type="password" placeholder="Введите пароль" autocomplete="current-password">
+            <span asp-validation-for="Input.Password"></span>
+        </div>
+
+        <button type="submit">Войти</button>
+    </form>
+
+    <div asp-validation-summary="All"></div>
+
+    <div class="auth-footer">
+        Нет аккаунта? <a asp-page="/Account/Register">Зарегистрироваться</a>
+    </div>
+</div>

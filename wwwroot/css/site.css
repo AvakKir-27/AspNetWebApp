@@ -1,36 +1,221 @@
 /* ОБЩИЕ СТИЛИ */
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 html {
     min-height: 100%;
-   }
+}
+html, body {
+    scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
 body {
-    /* background-image: url(/images/forest.JPG);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-position: fixed; */
     min-height: 100vh;
     margin: 0;
     display: flex;
     flex-direction: column;
     font-family: Arial, Helvetica, sans-serif;
-    color: #171717;
-    background: #f8f9fb;
+    color: #2E1B3D;
+    background: linear-gradient(160deg, #E8DAEF 0%, #D4B8E0 100%);
+    background-attachment: fixed;
 }
-site-main {
+.site-main {
     flex: 1;
     width: 100%;
 }
 
-/* HEADER */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* LOGIN, LOGOUT, REGISTER */
+.auth-container {
+    max-width: 440px;
+    margin: 60px auto;
+    padding: 36px 32px;
+    background: #FAF4FE;
+    border: 1px solid #D8CCE3;
+    border-top: 4px solid #7D4698;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(46, 27, 61, 0.12);
+}
+
+.auth-header {
+    margin-bottom: 26px;
+    text-align: center;
+}
+
+.auth-header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #2E1B3D;
+}
+
+.auth-header p {
+    margin: 0;
+    color: #6B5A7A;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.auth-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2E1B3D;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #D8CCE3;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+    color: #2E1B3D;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-form input::placeholder {
+    color: #A890B8;
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: #7D4698;
+    box-shadow: 0 0 0 3px rgba(125, 70, 152, 0.15);
+}
+
+.auth-form button[type="submit"] {
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #2E1B3D;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.auth-form button[type="submit"]:hover {
+    background: #7D4698;
+}
+
+.auth-footer {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px dashed #D8CCE3;
+    text-align: center;
+    font-size: 14px;
+    color: #6B5A7A;
+}
+
+.auth-footer a {
+    color: #7D4698;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* сообщения валидации */
+.field-validation-error {
+    color: #C0392B;
+    font-size: 13px;
+}
+
+.field-validation-valid {
+    display: none;
+}
+
+.validation-summary-errors {
+    margin-top: 18px;
+    padding: 12px 14px;
+    background: #FDECEC;
+    border: 1px solid #E8B8B8;
+    border-radius: 8px;
+    color: #9B2F2F;
+    font-size: 13px;
+}
+
+.validation-summary-errors ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.validation-summary-valid {
+    display: none;
+}
+
+/* страница выхода */
+.auth-logout {
+    text-align: center;
+}
+
+.auth-logout .auth-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #F0E4F7;
+    color: #7D4698;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.auth-logout .auth-form button[type="submit"] {
+    background: #fff;
+    color: #2E1B3D;
+    border: 1px solid #D8CCE3;
+}
+
+.auth-logout .auth-form button[type="submit"]:hover {
+    background: #C0392B;
+    color: #fff;
+    border-color: #C0392B;
+}
+
+@media (max-width: 480px) {
+    .auth-container {
+        margin: 30px 16px;
+        padding: 26px 20px;
+    }
+    .auth-header h1 {
+        font-size: 22px;
+    }
+}
+
+
+/* HEADER — тёмный, в тон футеру */
 .site-header {
     width: 100%;
-    background: #fff;
-    border-bottom: 1px solid #e9e9e9;
+    background: #2E1B3D;
+    border-bottom: 3px solid #7D4698;
 }
 .header-container {
     max-width: 1100px;
@@ -43,7 +228,7 @@ site-main {
     gap: 30px;
 }
 .site-logo, .footer-logo {
-    color: #171717;
+    color: #fff;
     text-decoration: none;
     font-size: 25px;
     font-weight: 800;
@@ -51,7 +236,7 @@ site-main {
     white-space: nowrap;
 }
 .site-logo span, .footer-logo span {
-    color: #3563e9;
+    color: #B794C9;
 }
 .site-nav {
     display: flex;
@@ -61,19 +246,22 @@ site-main {
 }
 .site-nav a {
     text-decoration: none;
-    color: #171717;
+    color: #D8CCE3;
+    transition: color 0.2s;
 }
 .site-nav a:hover {
-    color: #3563e9;
+    color: #fff;
 }
 
 /* FOOTER */
 .site-footer {
     margin-top: 60px;
-    background: #171717;
+    background: #2E1B3D;
     color: #fff;
+    border-top: 3px solid #7D4698;
 }
 .footer-container {
+    position: sticky;
     max-width: 1100px;
     min-height: 110px;
     margin: 0 auto;
@@ -91,12 +279,12 @@ site-main {
 }
 .footer-container p {
     margin: 0;
-    color: #b8b8b8;
+    color: #C9B8D8;
     font-size: 13px;
     line-height: 1.5;
 }
 .footer-copy {
-    color: #929292;
+    color: #A890B8;
     font-size: 12px;
 }
 @media (max-width: 760px) {
@@ -117,12 +305,11 @@ site-main {
         align-items: flex-start;
         flex-direction: row;
         gap: 12px;
-    } 
+    }
 }
 
 /* ГЛАВНАЯ СТРАНИЦА */
-
-.home-page, .resumes-page  {
+.home-page, .resumes-page {
     max-width: 1100px;
     margin: 40px auto;
     padding: 0 20px;
@@ -130,14 +317,16 @@ site-main {
 
 .home-hero {
     padding: 70px 45px;
-    background: #171717;
+    background: #2E1B3D;
     color: white;
     border-radius: 24px;
+    border-left: 5px solid #7D4698;
+    box-shadow: 0 12px 32px rgba(46, 27, 61, 0.25);
 }
 
 .home-label {
-    color: #9caeff;
-    font-size: 13px; 
+    color: #B794C9;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 3px;
 }
@@ -150,7 +339,7 @@ site-main {
 }
 
 .home-description {
-    color: #d0d0d0;
+    color: #D8CCE3;
     max-width: 600px;
     line-height: 1.7;
 }
@@ -165,10 +354,10 @@ site-main {
 .home-button {
     display: inline-block;
     padding: 13px 20px;
-    border: 1px solid #171717;
+    border: 1px solid #2E1B3D;
     border-radius: 10px;
     background: #fff;
-    color: #171717;
+    color: #2E1B3D;
     text-decoration: none;
     font-weight: 700;
 }
@@ -179,7 +368,7 @@ site-main {
 }
 
 .home-button-secondary {
-    border-color: #777;
+    border-color: #B794C9;
     background: transparent;
     color: white;
 }
@@ -193,9 +382,11 @@ site-main {
 
 .home-feature {
     padding: 24px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #D8CCE3;
+    border-top: 4px solid #7D4698;
     border-radius: 16px;
-    background: #fff;
+    background: #FAF4FE;
+    box-shadow: 0 4px 14px rgba(46, 27, 61, 0.06);
 }
 
 .home-features h2 {
@@ -203,12 +394,11 @@ site-main {
 }
 
 .home-feature p {
-    color: #666;
+    color: #6B5A7A;
     line-height: 1.6;
 }
 
-/* СОЗДАТЬ РЕЗЮМЕ */
-
+/* КАТАЛОГ РЕЗЮМЕ */
 .resumes-heading {
     display: flex;
     justify-content: space-between;
@@ -223,43 +413,48 @@ site-main {
 }
 
 .resumes-count {
-    color: #666;
+    color: #6B5A7A;
     margin-bottom: 20px;
 }
 
 .resumes-grid {
     display: grid;
-    grid-template-columns: repeat(2, minimax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+    align-items: stretch;
 }
 
 .resume-card {
+    min-width: 0;
     padding: 24px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #D8CCE3;
+    border-top: 4px solid #7D4698;
     border-radius: 16px;
-    background: white;
+    background: #FAF4FE;
     overflow-wrap: anywhere;
+    box-shadow: 0 4px 14px rgba(46, 27, 61, 0.06);
 }
 
 .resumes-card h2 {
     margin: 8px 0;
 }
 
-.resume-speciality  {
-    color: #2864dc;
+.resume-speciality {
+    color: #7D4698;
     font-weight: 700;
 }
 
 .resume-details {
     margin-top: 20px;
-    color: #666;
+    color: #6B5A7A;
     line-height: 1.6;
 }
 
 .resume-empty {
     padding: 35px;
-    border: 1px dashed #ccc;
+    border: 2px dashed #B794C9;
     border-radius: 16px;
+    background: #FAF4FE;
     text-align: center;
 }
 
@@ -282,20 +477,22 @@ site-main {
 .resume-back-link {
     display: inline-block;
     margin-bottom: 20px;
-    color: #555;
+    color: #5A4A6B;
     text-decoration: none;
     font-weight: 600;
 }
 .resume-back-link:hover {
-    color: #3563e9;
-
+    color: #7D4698;
 }
+
 .resume-detail-card {
     padding: 32px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #D8CCE3;
+    border-top: 4px solid #7D4698;
     border-radius: 18px;
-    background: #fff;
+    background: #FAF4FE;
     overflow-wrap: anywhere;
+    box-shadow: 0 8px 24px rgba(46, 27, 61, 0.1);
 }
 
 .resume-detail-card h1 {
@@ -304,22 +501,21 @@ site-main {
 }
 
 .resume-speciality {
-    color: #2864dc;
+    color: #7D4698;
 }
 
 .resume-course {
-    color: #666;
-
+    color: #6B5A7A;
 }
 
 .resume-detail-section {
     margin: 30px 0;
     padding-top: 22px;
-    border-top: 1px solid #eee;
+    border-top: 1px dashed #D8CCE3;
 }
 
 .resume-detail-section h2 {
-    margin-bottom: 16px ;
+    margin-bottom: 16px;
     font-size: 19px;
 }
 
@@ -336,18 +532,10 @@ site-main {
 .resume-skill {
     padding: 8px 12px;
     border-radius: 8px;
-    background: #eef2ff;
-    color: #2855c5;
-    /* text-decoration: none; */
+    background: #F0E4F7;
+    color: #6B3E9E;
     font-weight: 600;
-    /* transition: all 0.2s ease; */
-}
-
-.resume-empty {
-    padding: 35px;
-    border: 1px dashed #ccc;
-    border-radius: 16px;
-    text-align: center;
+    border: 1px solid #D8CCE3;
 }
 
 .resume-details-button {
@@ -355,12 +543,12 @@ site-main {
     margin-top: 12px;
     padding: 10px 16px;
     border-radius: 8px;
-    background: #171717;
+    background: #2E1B3D;
     color: #fff;
 }
 
 .resume-details-button:hover {
-    background: #3563e9;
+    background: #7D4698;
 }
 
 /* каталог резюме - форма для фильтра */
@@ -370,9 +558,11 @@ site-main {
     gap: 18px;
     margin: 30px 0 20px;
     padding: 24px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #D8CCE3;
+    border-left: 4px solid #7D4698;
     border-radius: 16px;
-    background: #fff;
+    background: #FAF4FE;
+    box-shadow: 0 4px 14px rgba(46, 27, 61, 0.06);
 }
 
 .search-field {
@@ -390,19 +580,13 @@ site-main {
     min-height: 44px;
     box-sizing: border-box;
     padding: 10px 12px;
+    border: 1px solid #D8CCE3;
     border-radius: 8px;
     background: #fff;
-    color: #171717;
+    color: #2E1B3D;
     font: inherit;
 }
-/* .search-field input:focus,
-.search-field select:focus {
-    border: 2px solid #3563e9;
-    outline: none;
-    outline-offset: 1px;
-} */
 .search-actions {
-    /* grid-column: 1 / -1; */
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -413,21 +597,18 @@ site-main {
     font-size: inherit;
 }
 .search-reset {
-    color: #555;
+    color: #5A4A6B;
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
 }
 .search-reset:hover {
-    color: #3563e9;
+    color: #7D4698;
 }
 @media (max-width: 650px) {
     .resume-search-form {
         grid-template-columns: 1fr;
         padding: 18px;
-    }
-    .search-actions {
-        /* grid-column: auto; */
     }
 }
 
@@ -436,9 +617,11 @@ site-main {
     max-width: 500px;
     margin: 50px auto;
     padding: 35px;
-    background: white;
+    background: #FAF4FE;
+    border: 1px solid #D8CCE3;
+    border-top: 4px solid #7D4698;
     border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 30px rgba(46, 27, 61, 0.15);
     font-family: Arial, Helvetica, sans-serif;
     font-size: 20px;
 }
@@ -448,7 +631,7 @@ site-main {
 }
 
 .form-container p.description {
-    color: #666;
+    color: #6B5A7A;
     margin-bottom: 30px;
 }
 
@@ -470,16 +653,15 @@ site-main {
     height: 46px;
     padding: 0 15px;
     margin-top: 7px;
-    border: 1px solid #ccc;
+    border: 1px solid #D8CCE3;
     border-radius: 10px;
     box-sizing: border-box;
     font-size: 16px;
     font-family: Arial, Helvetica, sans-serif;
     background: #fff;
+    color: #2E1B3D;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
-
-
 
 .form-group select {
     padding-right: 20px;
@@ -487,7 +669,8 @@ site-main {
 
 .form-group input:focus {
     outline: none;
-    border-color: #007bff;
+    border-color: #7D4698;
+    box-shadow: 0 0 0 3px rgba(125, 70, 152, 0.12);
 }
 
 .speciality {
@@ -508,7 +691,7 @@ site-main {
     padding: 13px;
     border: none;
     border-radius: 10px;
-    background: #007bff;
+    background: #7D4698;
     color: white;
     font-size: 16px;
     cursor: pointer;
@@ -516,21 +699,21 @@ site-main {
 }
 
 .form-button:hover {
-    background: #0056b3;
+    background: #5B2E74;
 }
 
 .clear-button {
     width: 100%;
     padding: 13px;
-    border: 1px solid #0056b3;
+    border: 1px solid #5B2E74;
     border-radius: 10px;
-    background: #ffffff;
-    color: #0056b3;
+    background: #FAF4FE;
+    color: #5B2E74;
     font-size: 16px;
     cursor: pointer;
 }
 .clear-button:hover {
-    background: #ededed;
+    background: #F0E4F7;
 }
 
 /* ВЫВОД АНКЕТЫ */
@@ -538,8 +721,813 @@ site-main {
     display: none;
     margin-top: 25px;
     padding: 20px;
-    background: #f5f5f5;
+    background: #F0E4F7;
     border-radius: 12px;
     text-align: left;
-    /* white-space: pre-line; */
+}
+
+/* MY RESUMES */
+.my-resumes-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.my-resumes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #2E1B3D;
+}
+
+.my-resumes-header h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+#my-resumes-count {
+    display: inline-block;
+    margin: 0;
+    padding: 4px 10px;
+    background: #2E1B3D;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 3px;
+}
+
+.my-resumes-create {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #7D4698;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+.my-resumes-create:hover {
+    background: #5B2E74;
+    color: #fff;
+}
+
+.my-resumes-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.my-resume-card {
+    position: relative;
+    padding: 22px 22px 18px 28px;
+    background: #FAF4FE;
+    border: 1px solid #D8CCE3;
+    border-radius: 4px;
+    transition: border-color 0.2s;
+    box-shadow: 0 4px 14px rgba(46, 27, 61, 0.06);
+}
+
+.my-resume-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 4px;
+    background: #7D4698;
+}
+
+.my-resume-card:hover {
+    border-color: #B794C9;
+}
+
+.my-resume-card h2 {
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #D8CCE3;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.my-resume-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.my-resume-info p {
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    gap: 10px;
+    margin: 0;
+    align-items: baseline;
+    overflow-wrap: anywhere;
+}
+
+.my-resume-info strong {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8A7A96;
+}
+
+.my-resume-technologies {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+    margin-top: 10px !important;
+    padding-top: 12px;
+    border-top: 1px dashed #D8CCE3;
+    line-height: 1.6;
+    font-size: 13px;
+    color: #4A3A5B;
+}
+
+.my-resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #D8CCE3;
+}
+
+.my-resume-actions a,
+.my-resume-actions button {
+    padding: 0;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.my-resume-view   { color: #7D4698; }
+.my-resume-view:hover { color: #5B2E74; }
+
+.my-resume-edit   { color: #2E1B3D; }
+.my-resume-edit:hover { color: #7D4698; }
+
+.my-resume-delete { color: #C0392B; }
+.my-resume-delete:hover { color: #9B2F2F; }
+
+.my-resume-delete:disabled {
+    color: #B5A8C0;
+    cursor: not-allowed;
+}
+
+.my-resumes-empty {
+    padding: 50px 24px;
+    text-align: center;
+    background: #FAF4FE;
+    border: 2px dashed #B794C9;
+    border-radius: 4px;
+    color: #5A4A6B;
+}
+
+.my-resumes-empty h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.my-resumes-empty p {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: #6B5A7A;
+}
+
+@media (max-width: 720px) {
+    .my-resumes-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .my-resumes-header h1 {
+        font-size: 26px;
+    }
+    .my-resumes-create {
+        width: 100%;
+        text-align: center;
+    }
+    .my-resumes-list {
+        grid-template-columns: 1fr;
+    }
+    .my-resume-info p {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+}
+
+/* ================================================================
+   PROFILE — личный кабинет
+   ================================================================ */
+.profile-page {
+    max-width: 1100px;
+    margin: 40px auto 60px;
+    padding: 0 20px;
+}
+
+.profile-hero {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding: 28px 32px;
+    background: #2E1B3D;
+    color: #fff;
+    border-radius: 20px;
+    border-left: 5px solid #7D4698;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 32px rgba(46, 27, 61, 0.25);
+}
+
+.profile-avatar {
+    flex-shrink: 0;
+    width: 84px;
+    height: 84px;
+    border-radius: 20px;
+    background: #7D4698;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.profile-hero-text {
+    min-width: 0;
+}
+
+.profile-hero-label {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #B794C9;
+}
+
+.profile-hero h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.profile-hero-badge {
+    display: inline-block;
+    margin: 0 0 6px;
+    padding: 4px 10px;
+    background: rgba(183, 148, 201, 0.25);
+    color: #E8DAEF;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-radius: 4px;
+}
+
+.profile-hero-email {
+    margin: 0;
+    color: #C9B8D8;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.profile-info-card,
+.profile-edit-card {
+    background: #FAF4FE;
+    border: 1px solid #D8CCE3;
+    border-radius: 14px;
+    padding: 26px 26px 22px;
+    box-shadow: 0 4px 14px rgba(46, 27, 61, 0.06);
+}
+
+/* разные акценты — визуально различаем карточки */
+.profile-info-card {
+    border-top: 4px solid #2E1B3D;
+}
+
+.profile-edit-card {
+    border-top: 4px solid #7D4698;
+}
+
+.profile-info-card h2,
+.profile-edit-card h2 {
+    margin: 0 0 18px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.profile-info-list {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-info-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #D8CCE3;
+}
+
+.profile-info-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.profile-info-row dt {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8A7A96;
+}
+
+.profile-info-row dd {
+    margin: 0;
+    font-size: 15px;
+    color: #2E1B3D;
+    overflow-wrap: anywhere;
+}
+
+.profile-info-about {
+    line-height: 1.55;
+    white-space: pre-line;
+}
+
+.profile-alert {
+    margin-bottom: 16px;
+    padding: 11px 14px;
+    background: #EBF5EE;
+    border: 1px solid #B8DCC3;
+    border-radius: 8px;
+    color: #2D6A3E;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-validation:empty {
+    display: none;
+}
+
+.profile-validation ul {
+    margin: 0 0 14px;
+    padding: 11px 14px 11px 32px;
+    background: #FDECEC;
+    border: 1px solid #E8B8B8;
+    border-radius: 8px;
+    color: #9B2F2F;
+    font-size: 13px;
+}
+
+.profile-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.profile-field-full {
+    grid-column: 1 / -1;
+}
+
+.profile-field label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6B5A7A;
+}
+
+.profile-field input,
+.profile-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #D8CCE3;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #2E1B3D;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.profile-field textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.5;
+}
+
+.profile-field input:focus,
+.profile-field textarea:focus {
+    outline: none;
+    border-color: #7D4698;
+    box-shadow: 0 0 0 3px rgba(125, 70, 152, 0.12);
+}
+
+.profile-field span.field-validation-error {
+    color: #C0392B;
+    font-size: 12px;
+}
+
+.profile-form-actions {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+}
+
+.profile-submit {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 999px;
+    background: #7D4698;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.profile-submit:hover {
+    background: #5B2E74;
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 22px;
+    padding: 0 4px;
+}
+
+.profile-action-link {
+    font-size: 14px;
+    font-weight: 700;
+    color: #7D4698;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.profile-action-link:hover {
+    color: #5B2E74;
+}
+
+@media (max-width: 800px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .profile-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+    }
+    .profile-hero h1 {
+        font-size: 22px;
+    }
+    .profile-avatar {
+        width: 72px;
+        height: 72px;
+        font-size: 30px;
+    }
+    .profile-form {
+        grid-template-columns: 1fr;
+    }
+    .profile-info-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+}
+
+/* ================================================================
+   HOME — новая раскладка hero (2 колонки) + нумерация фич
+   ================================================================ */
+
+   .home-hero {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 60px 45px;
+}
+
+.home-hero-content {
+    min-width: 0;
+}
+
+.home-hero-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.home-step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: rgba(183, 148, 201, 0.12);
+    border-left: 3px solid #7D4698;
+    border-radius: 10px;
+}
+
+.home-step-num {
+    flex-shrink: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #B794C9;
+    line-height: 1;
+}
+
+.home-step-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #E8DAEF;
+}
+
+/* Крупный номер-водяной знак в фичах */
+.home-feature {
+    position: relative;
+    padding: 28px 24px 24px;
+    overflow: hidden;
+}
+
+.home-feature::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: rgba(125, 70, 152, 0.18);
+    pointer-events: none;
+}
+
+@media (max-width: 800px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+        padding: 40px 24px;
+        gap: 24px;
+    }
+}
+
+/* ================================================================
+   RESUMES — сайдбар + аватар в карточках
+   ================================================================ */
+
+.resumes-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.resumes-sidebar {
+    position: sticky;
+    top: 20px;
+}
+
+.resumes-sidebar .resume-search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 20px;
+    grid-template-columns: 1fr;
+}
+
+.resumes-sidebar .search-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.resumes-sidebar .search-actions button,
+.resumes-sidebar .search-actions a {
+    width: 100%;
+    text-align: center;
+}
+
+.resumes-content {
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .resumes-layout {
+        grid-template-columns: 1fr;
+    }
+    .resumes-sidebar {
+        position: static;
+    }
+    .resumes-sidebar .resume-search-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    .resumes-sidebar .search-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+    }
+    .resumes-sidebar .search-actions button,
+    .resumes-sidebar .search-actions a {
+        width: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .resumes-sidebar .resume-search-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Шапка карточки с аватаром */
+.resume-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.resume-avatar {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #7D4698;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.resume-card-header h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.resume-card-header .resume-speciality {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ================================================================
+   EDIT RESUME — стили формы (input/select/label)
+   ================================================================ */
+
+.edit-resume-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.edit-field label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6B5A7A;
+}
+
+.edit-field input,
+.edit-field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #D8CCE3;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #2E1B3D;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.edit-field select {
+    cursor: pointer;
+    padding-right: 32px;
+}
+
+.edit-field input:focus,
+.edit-field select:focus {
+    outline: none;
+    border-color: #7D4698;
+    box-shadow: 0 0 0 3px rgba(125, 70, 152, 0.12);
+}
+
+.edit-field small {
+    color: #8A7A96;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.edit-resume-form .home-button {
+    align-self: flex-start;
+    margin-top: 12px;
+    cursor: pointer;
+    background: #7D4698;
+    color: #fff;
+    border-color: #7D4698;
+}
+
+.edit-resume-form .home-button:hover {
+    background: #5B2E74;
+    border-color: #5B2E74;
+    opacity: 1;
+}
+
+/* ================================================================
+   ABOUT — секции с карточками
+   ================================================================ */
+
+.about-sections {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.about-section {
+    padding: 24px;
+    background: #FAF4FE;
+    border: 1px solid #D8CCE3;
+    border-top: 4px solid #7D4698;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(46, 27, 61, 0.06);
+}
+
+.about-section h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.about-section p {
+    margin: 0;
+    color: #6B5A7A;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .about-sections {
+        grid-template-columns: 1fr;
+    }
 }

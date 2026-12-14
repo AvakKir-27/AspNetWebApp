@@ -3,38 +3,56 @@
 
 <div class="home-page">
     <section class="home-hero">
-        <p class="home-label">COLLEGEJOB</p>
-        <h1>Твой следующий шаг в карьере</h1>
-        <p>Публикуй резюме, расскажи о своих навыках
-            и получи возможности для профессионального роста
-        </p>
-        <div class="home-actions">
-            <a class="home-button" asp-page="/Resumes">
-                Каталог резюме
-            </a>
-            <a class="home-button home-button-secondary" 
-            asp-page="/CreateResume">
-                Создать резюме
-            </a>
+        <div class="home-hero-content">
+            <p class="home-label">GRADSTEP</p>
+            <h1>Твой следующий шаг в карьере</h1>
+            <p class="home-description">
+                Публикуй резюме, расскажи о своих навыках
+                и получи возможности для профессионального роста
+            </p>
+            <div class="home-actions">
+                <a class="home-button" asp-page="/Resumes">
+                    Каталог резюме
+                </a>
+                <a class="home-button home-button-secondary"
+                   asp-page="/CreateResume">
+                    Создать резюме
+                </a>
+            </div>
+        </div>
+
+        <div class="home-hero-steps">
+            <div class="home-step">
+                <span class="home-step-num">01</span>
+                <span class="home-step-text">Создай резюме</span>
+            </div>
+            <div class="home-step">
+                <span class="home-step-num">02</span>
+                <span class="home-step-text">Изучи каталог</span>
+            </div>
+            <div class="home-step">
+                <span class="home-step-num">03</span>
+                <span class="home-step-text">Начни карьеру</span>
+            </div>
         </div>
     </section>
 
     <section class="home-features">
-        <article class="home-feature">
+        <article class="home-feature" data-num="01">
             <h2>Создай резюме</h2>
             <p>
                 Расскажи о себе, специальности
                 и технологиях, которыми владеешь.
             </p>
         </article>
-        <article class="home-feature">
+        <article class="home-feature" data-num="02">
             <h2>Изучи кандидатов</h2>
             <p>
-                Просматривай анкеты и найди 
+                Просматривай анкеты и найди
                 специалиста с нужными навыками.
             </p>
         </article>
-        <article class="home-feature">
+        <article class="home-feature" data-num="03">
             <h2>Развивайся</h2>
             <p>
                 Используй платформу как первый шаг

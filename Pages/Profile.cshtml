@@ -1,0 +1,138 @@
+@page
+@model aspnetWebApp.Pages.ProfileModel
+
+@{
+    ViewData["Title"] = "Мой профиль";
+}
+
+<section class="profile-page">
+    <header class="profile-hero">
+        <div class="profile-avatar">
+            @(string.IsNullOrEmpty(Model.Account.DisplayName)
+                ? "?"
+                : Model.Account.DisplayName.Substring(0, 1).ToUpper())
+        </div>
+        <div class="profile-hero-text">
+            <p class="profile-hero-label">Личный кабинет</p>
+            <h1>
+                @(string.IsNullOrEmpty(Model.Account.DisplayName)
+                    ? Model.Account.UserName
+                    : Model.Account.DisplayName)
+            </h1>
+            @if (!string.IsNullOrEmpty(Model.Account.Speciality))
+            {
+                <span class="profile-hero-badge">@Model.Account.Speciality</span>
+            }
+            <p class="profile-hero-email">@Model.Account.Email</p>
+        </div>
+    </header>
+
+    <div class="profile-grid">
+        <div class="profile-edit-card">
+            <h2>Редактировать профиль</h2>
+
+            @if (TempData["ProfileSuccess"] != null)
+            {
+                <div class="profile-alert">
+                    @TempData["ProfileSuccess"]
+                </div>
+            }
+
+            <div asp-validation-summary="ModelOnly" class="profile-validation"></div>
+
+            <form method="post" class="profile-form">
+                <div class="profile-field">
+                    <label asp-for="Input.DisplayName">Имя</label>
+                    <input asp-for="Input.DisplayName" placeholder="Введите ваше имя" />
+                    <span asp-validation-for="Input.DisplayName"></span>
+                </div>
+
+                <div class="profile-field">
+                    <label asp-for="Input.PhoneNumber">Телефон</label>
+                    <input asp-for="Input.PhoneNumber" placeholder="+7 900 000-00-00" />
+                    <span asp-validation-for="Input.PhoneNumber"></span>
+                </div>
+
+                <div class="profile-field">
+                    <label asp-for="Input.City">Город</label>
+                    <input asp-for="Input.City" placeholder="Например, Москва" />
+                    <span asp-validation-for="Input.City"></span>
+                </div>
+
+                <div class="profile-field">
+                    <label asp-for="Input.Speciality">Специальность</label>
+                    <input asp-for="Input.Speciality" placeholder="Например, Программирование" />
+                    <span asp-validation-for="Input.Speciality"></span>
+                </div>
+
+                <div class="profile-field profile-field-full">
+                    <label asp-for="Input.About">О себе</label>
+                    <textarea asp-for="Input.About" rows="4"
+                              placeholder="Коротко о вашем опыте и целях"></textarea>
+                    <span asp-validation-for="Input.About"></span>
+                </div>
+
+                <div class="profile-form-actions">
+                    <button type="submit" class="profile-submit">
+                        Сохранить изменения
+                    </button>
+                </div>
+            </form>
+        </div>
+        <div class="profile-info-card">
+            <h2>Информация</h2>
+            <dl class="profile-info-list">
+                <div class="profile-info-row">
+                    <dt>Email</dt>
+                    <dd>@Model.Account.Email</dd>
+                </div>
+                <div class="profile-info-row">
+                    <dt>Телефон</dt>
+                    <dd>
+                        @(string.IsNullOrEmpty(Model.Account.PhoneNumber)
+                            ? "Не указан"
+                            : Model.Account.PhoneNumber)
+                    </dd>
+                </div>
+                <div class="profile-info-row">
+                    <dt>Город</dt>
+                    <dd>
+                        @(string.IsNullOrEmpty(Model.Account.City)
+                            ? "Не указан"
+                            : Model.Account.City)
+                    </dd>
+                </div>
+                <div class="profile-info-row">
+                    <dt>Специальность</dt>
+                    <dd>
+                        @(string.IsNullOrEmpty(Model.Account.Speciality)
+                            ? "Не указана"
+                            : Model.Account.Speciality)
+                    </dd>
+                </div>
+                <div class="profile-info-row">
+                    <dt>О себе</dt>
+                    <dd class="profile-info-about">
+                        @(string.IsNullOrEmpty(Model.Account.About)
+                            ? "Не заполнено"
+                            : Model.Account.About)
+                    </dd>
+                </div>
+                <div class="profile-info-row">
+                    <dt>Резюме</dt>
+                    <dd>@Model.ResumeCount</dd>
+                </div>
+            </dl>
+        </div>
+
+    </div>
+
+    <div class="profile-actions">
+        <a asp-page="/MyResumes" class="profile-action-link">Мои резюме</a>
+        <a asp-page="/CreateResume" class="profile-action-link">Создать резюме</a>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

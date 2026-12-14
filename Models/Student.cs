@@ -1,3 +1,5 @@
+using aspnetWebApp.Pages;
+
 namespace aspnetWebApp.Models;
 
 public class Student
@@ -14,4 +16,6 @@ public class Student
     public string City {get; set; } = "";
     public string MainLanguage {get; set;} = "";
     public string[] Technologies { get; set; } = Array.Empty<string>();
+    public string UserId {get; set;} = "";
+    public ApplicationUser? User {get; set;}
 }

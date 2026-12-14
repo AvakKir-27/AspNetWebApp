@@ -1,13 +1,23 @@
 // using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 using aspnetWebApp.Models;
+using aspnetWebApp.Data;
+using System.Security.Claims;
 
 namespace aspnetWebApp.Pages;
 
+[Authorize]
 public class CreateResumeModel : PageModel
-
 {
+    private readonly ApplicationDBContext _context;
+    public CreateResumeModel(ApplicationDBContext context)
+    {
+        _context = context;
+    }
+
     [BindProperty]
     public required string Name { get; set; }
     [BindProperty]
@@ -31,21 +41,22 @@ public class CreateResumeModel : PageModel
     [BindProperty]
     public required string City {get; set; }
     public required string Message { get; set; }
-    public static List<Student> Students {get; set; } = new();
+    // public static List<Student> Students {get; set; } = new();
 
     public void OnGet()
     {
         // Message = "Привет! Сообщение от C#";
     }
-    public IActionResult OnPost() {
+    // public IActionResult OnPost() {
 
-        string technologies = Technologies.Length > 0
-            ? string.Join(", ", Technologies)
-            : "Не выбраны";
+    //     string technologies = Technologies.Length > 0
+    //         ? string.Join(", ", Technologies)
+    //         : "Не выбраны";
 
-
+    public async Task<IActionResult> OnPostAsync()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         var student = new Student {
-            Id = Students.Any() ? Students.Max(x => x.Id) + 1 : 1, 
             Name = Name,
             Phone = Phone,
             Email = Email,
@@ -56,29 +67,57 @@ public class CreateResumeModel : PageModel
             BirthDate = BirthDate,
             Technologies = Technologies,
             Story = Story,
-            City = City
+            City = City,
+            UserId = userId!
         };
         
         // return Content(JsonSerializer.Serialize(student), "application/json");
-        Students.Add(student);
+        // Students.Add(student);
+        _context.Students.Add(student);
+        await _context.SaveChangesAsync();
         return new JsonResult(student);
     }
 
-    public IActionResult OnGetStudents() {
-        return new JsonResult(Students);
+    public async Task<IActionResult> OnGetStudentsAsync()
+    {
+        var students = await _context.Students
+            .AsNoTracking()
+            .ToListAsync();
+        return new JsonResult(students);
     }
 
-    public IActionResult OnPostDelete(int id) {
-        var student = Students.FirstOrDefault(x => x.Id == id);
-        if (student == null) {
-            return new JsonResult(new {
+    public async Task<IActionResult> OnPostDeleteAsync(int id)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var student = await _context.Students
+            .FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
+        if (student == null)
+        {
+            return new JsonResult(new
+            {
                 success = false,
-                message = "Студент не найден"
+                message = "Студент не найден или нет прав на удаление"
             });
         }
-        Students.Remove(student);
-        return new JsonResult(new {
+        _context.Students.Remove(student);
+        await _context.SaveChangesAsync();
+        return new JsonResult(new
+        {
             success = true
         });
     }
+
+    // public IActionResult OnPostDelete(int id) {
+    //     var student = Students.FirstOrDefault(x => x.Id == id);
+    //     if (student == null) {
+    //         return new JsonResult(new {
+    //             success = false,
+    //             message = "Студент не найден"
+    //         });
+    //     }
+    //     Students.Remove(student);
+    //     return new JsonResult(new {
+    //         success = true
+    //     });
+    // }
 }
