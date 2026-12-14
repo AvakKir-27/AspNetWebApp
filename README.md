@@ -93,7 +93,6 @@ aspnetWebApp/
 ├── Program.cs                       # Конфигурация сервисов
 ├── appsettings.json                 # Строка подключения
 └── aspnetWebApp.csproj              # Зависимости
-```
 
 ---
 
@@ -106,10 +105,9 @@ aspnetWebApp/
 Установка `dotnet-ef` (если ещё не установлен):
 ```bash
 dotnet tool install --global dotnet-ef
-```
 
 ### Первый запуск
-```bash
+bash
 # 1. Восстановить пакеты
 dotnet restore
 
