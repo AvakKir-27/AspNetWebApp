@@ -61,75 +61,47 @@
 - Собственная стилизация для каждой страницы — без Bootstrap
 
 ---
-
 ## Структура проекта
-aspnetWebApp/
-│
-├── Data/
-│   └── ApplicationDBContext.cs          # DbContext, маппинг Student.Technologies (JSON),
-│                                        # каскадное удаление Student → User
-│
-├── Models/
-│   ├── ApplicationUser.cs               # IdentityUser + DisplayName, City, Speciality, About
-│   └── Student.cs                       # Модель резюме
-│
-├── Pages/
-│   ├── Account/
-│   │   ├── Login.cshtml                 # Форма входа
-│   │   ├── Login.cshtml.cs              # SignInManager.PasswordSignInAsync
-│   │   ├── Register.cshtml              # Форма регистрации
-│   │   ├── Register.cshtml.cs           # UserManager.CreateAsync + SignIn
-│   │   ├── Logout.cshtml                # Подтверждение выхода
-│   │   └── Logout.cshtml.cs             # SignInManager.SignOutAsync
-│   │
-│   ├── Index.cshtml                     # Главная: hero (2 колонки) + шаги + фичи
-│   ├── Index.cshtml.cs
-│   │
-│   ├── Resumes.cshtml                   # Каталог: sticky-сайдбар + карточки с аватарами
-│   ├── Resumes.cshtml.cs                # Фильтрация по имени и специальности
-│   │
-│   ├── Resume.cshtml                    # Детальная страница резюме
-│   ├── Resume.cshtml.cs                 # Загрузка по id
-│   │
-│   ├── CreateResume.cshtml              # Форма создания резюме (AJAX)
-│   ├── CreateResume.cshtml.cs           # OnPostAsync, OnGetStudents, OnPostDelete
-│   │
-│   ├── EditResume.cshtml                # Форма редактирования
-│   ├── EditResume.cshtml.cs             # Доступ только владельцу
-│   │
-│   ├── MyResumes.cshtml                 # Личный список резюме (AJAX-удаление)
-│   ├── MyResumes.cshtml.cs
-│   │
-│   ├── Profile.cshtml                   # Профиль: hero + инфо + форма (5 полей)
-│   ├── Profile.cshtml.cs                # OnGet/OnPost через UserManager
-│   │
-│   ├── About.cshtml                     # О проекте (3 секции-карточки)
-│   ├── About.cshtml.cs
-│   │
-│   ├── Error.cshtml                     # Страница ошибки
-│   ├── Error.cshtml.cs
-│   │
-│   ├── Privacy.cshtml                   # Политика конфиденциальности
-│   ├── Privacy.cshtml.cs
-│   │
-│   └── Shared/
-│       ├── _Layout.cshtml               # Общий шаблон: header, footer, подключение CSS
-│       └── _ValidationScriptsPartial.cshtml  # jquery-validation-unobtrusive
-│
-├── wwwroot/
-│   └── css/
-│       └── site.css                     # Единый файл стилей (палитра Tor)
-│
-├── Migrations/                          # EF Core миграции
-│   ├── 00000000000000_InitialCreate.cs
-│   └── ..._AddProfileFields.cs          # Город, специальность, о себе
-│
-├── Program.cs                           # Конфигурация Identity, DbContext, cookie
-├── appsettings.json                     # Строка подключения DefaultConnection
-├── appsettings.Development.json
-└── aspnetWebApp.csproj                  # Пакеты: Identity, EFCore.Sqlite, EFCore.Design
 
----
+**Data/**
+- `ApplicationDBContext.cs` — DbContext, маппинг `Student.Technologies` в JSON через `HasConversion`, каскадное удаление `Student → User`.
+
+**Models/**
+- `ApplicationUser.cs` — наследует `IdentityUser`, добавлены поля `DisplayName`, `City`, `Speciality`, `About`.
+- `Student.cs` — модель резюме.
+
+**Pages/Account/**
+- `Login.cshtml` + `Login.cshtml.cs` — форма входа, `SignInManager.PasswordSignInAsync`.
+- `Register.cshtml` + `Register.cshtml.cs` — регистрация, `UserManager.CreateAsync` + автоматический вход.
+- `Logout.cshtml` + `Logout.cshtml.cs` — подтверждение выхода, `SignInManager.SignOutAsync`.
+
+**Pages/** (основные)
+- `Index.cshtml` + `Index.cshtml.cs` — главная: hero в 2 колонки (текст + шаги 01/02/03), 3 фичи с номерами-водяными знаками.
+- `Resumes.cshtml` + `Resumes.cshtml.cs` — каталог резюме: sticky-сайдбар с фильтром (имя, специальность), карточки с аватарами-инициалами.
+- `Resume.cshtml` + `Resume.cshtml.cs` — детальная страница резюме по id.
+- `CreateResume.cshtml` + `CreateResume.cshtml.cs` — форма создания резюме, AJAX-отправка, `OnGetStudents`, `OnPostDelete`.
+- `EditResume.cshtml` + `EditResume.cshtml.cs` — редактирование резюме, доступ только владельцу.
+- `MyResumes.cshtml` + `MyResumes.cshtml.cs` — личный список резюме с AJAX-удалением.
+- `Profile.cshtml` + `Profile.cshtml.cs` — профиль: hero с аватаром, инфо-карточка `<dl>`, форма редактирования 5 полей.
+- `About.cshtml` + `About.cshtml.cs` — страница «О проекте», 3 секции-карточки.
+- `Error.cshtml` + `Error.cshtml.cs` — страница ошибки.
+- `Privacy.cshtml` + `Privacy.cshtml.cs` — политика конфиденциальности.
+
+**Pages/Shared/**
+- `_Layout.cshtml` — общий шаблон: header, footer, подключение `site.css`.
+- `_ValidationScriptsPartial.cshtml` — подключение `jquery-validation-unobtrusive`.
+
+**wwwroot/css/**
+- `site.css` — единый файл стилей, палитра Tor (без Bootstrap).
+
+**Migrations/**
+- EF Core миграции, включая `AddProfileFields` (столбцы `City`, `Speciality`, `About` в `AspNetUsers`).
+
+**Корень проекта**
+- `Program.cs` — конфигурация Identity, DbContext, cookie (`LoginPath`, `AccessDeniedPath`).
+- `appsettings.json` — строка подключения `DefaultConnection`.
+- `appsettings.Development.json` — настройки для разработки.
+- `aspnetWebApp.csproj` — пакеты: `Identity.EntityFrameworkCore`, `EFCore.Sqlite`, `EFCore.Design`.
 
 ## Запуск
 
