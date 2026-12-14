@@ -64,35 +64,70 @@
 
 ## Структура проекта
 aspnetWebApp/
+│
 ├── Data/
-│   └── ApplicationDBContext.cs      # DbContext + маппинг Student.Technologies (JSON)
+│   └── ApplicationDBContext.cs          # DbContext, маппинг Student.Technologies (JSON),
+│                                        # каскадное удаление Student → User
+│
 ├── Models/
-│   ├── ApplicationUser.cs           # IdentityUser + DisplayName, City, Speciality, About
-│   └── Student.cs                   # Модель резюме
+│   ├── ApplicationUser.cs               # IdentityUser + DisplayName, City, Speciality, About
+│   └── Student.cs                       # Модель резюме
+│
 ├── Pages/
 │   ├── Account/
-│   │   ├── Login.cshtml(.cs)        # Вход
-│   │   ├── Register.cshtml(.cs)     # Регистрация
-│   │   └── Logout.cshtml(.cs)       # Выход
-│   ├── Index.cshtml(.cs)            # Главная (hero + шаги + фичи)
-│   ├── Resumes.cshtml(.cs)          # Каталог с фильтрацией
-│   ├── Resume.cshtml(.cs)           # Детальный просмотр резюме
-│   ├── CreateResume.cshtml(.cs)     # Создание резюме
-│   ├── EditResume.cshtml(.cs)       # Редактирование резюме
-│   ├── MyResumes.cshtml(.cs)        # Личный список резюме
-│   ├── Profile.cshtml(.cs)          # Профиль пользователя
-│   ├── About.cshtml(.cs)            # О проекте
-│   ├── Error.cshtml(.cs)            # Страница ошибки
-│   ├── Privacy.cshtml(.cs)          # Политика конфиденциальности
+│   │   ├── Login.cshtml                 # Форма входа
+│   │   ├── Login.cshtml.cs              # SignInManager.PasswordSignInAsync
+│   │   ├── Register.cshtml              # Форма регистрации
+│   │   ├── Register.cshtml.cs           # UserManager.CreateAsync + SignIn
+│   │   ├── Logout.cshtml                # Подтверждение выхода
+│   │   └── Logout.cshtml.cs             # SignInManager.SignOutAsync
+│   │
+│   ├── Index.cshtml                     # Главная: hero (2 колонки) + шаги + фичи
+│   ├── Index.cshtml.cs
+│   │
+│   ├── Resumes.cshtml                   # Каталог: sticky-сайдбар + карточки с аватарами
+│   ├── Resumes.cshtml.cs                # Фильтрация по имени и специальности
+│   │
+│   ├── Resume.cshtml                    # Детальная страница резюме
+│   ├── Resume.cshtml.cs                 # Загрузка по id
+│   │
+│   ├── CreateResume.cshtml              # Форма создания резюме (AJAX)
+│   ├── CreateResume.cshtml.cs           # OnPostAsync, OnGetStudents, OnPostDelete
+│   │
+│   ├── EditResume.cshtml                # Форма редактирования
+│   ├── EditResume.cshtml.cs             # Доступ только владельцу
+│   │
+│   ├── MyResumes.cshtml                 # Личный список резюме (AJAX-удаление)
+│   ├── MyResumes.cshtml.cs
+│   │
+│   ├── Profile.cshtml                   # Профиль: hero + инфо + форма (5 полей)
+│   ├── Profile.cshtml.cs                # OnGet/OnPost через UserManager
+│   │
+│   ├── About.cshtml                     # О проекте (3 секции-карточки)
+│   ├── About.cshtml.cs
+│   │
+│   ├── Error.cshtml                     # Страница ошибки
+│   ├── Error.cshtml.cs
+│   │
+│   ├── Privacy.cshtml                   # Политика конфиденциальности
+│   ├── Privacy.cshtml.cs
+│   │
 │   └── Shared/
-│       ├── _Layout.cshtml           # Общий шаблон
-│       └── _ValidationScriptsPartial.cshtml
+│       ├── _Layout.cshtml               # Общий шаблон: header, footer, подключение CSS
+│       └── _ValidationScriptsPartial.cshtml  # jquery-validation-unobtrusive
+│
 ├── wwwroot/
-│   └── css/site.css                 # Единый файл стилей
-├── Migrations/                      # EF-миграции
-├── Program.cs                       # Конфигурация сервисов
-├── appsettings.json                 # Строка подключения
-└── aspnetWebApp.csproj              # Зависимости
+│   └── css/
+│       └── site.css                     # Единый файл стилей (палитра Tor)
+│
+├── Migrations/                          # EF Core миграции
+│   ├── 00000000000000_InitialCreate.cs
+│   └── ..._AddProfileFields.cs          # Город, специальность, о себе
+│
+├── Program.cs                           # Конфигурация Identity, DbContext, cookie
+├── appsettings.json                     # Строка подключения DefaultConnection
+├── appsettings.Development.json
+└── aspnetWebApp.csproj                  # Пакеты: Identity, EFCore.Sqlite, EFCore.Design
 
 ---
 
@@ -194,10 +229,3 @@ dotnet run
 
 ## Автор
 Кирилл
-
----
-
-## Лицензия
-
-Учебный проект. Свободное использование в образовательных целях.
-```
